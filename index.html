@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080D14">
+  <meta name="robots" content="noindex,nofollow">
+  <title>PIXEL CENTER | درگاه هوشمند ورود به سایت</title>
+  <meta property="og:title" content="PIXEL CENTER — دنیای موبایل، از نگاه پیکسل">
+  <meta property="og:description" content="مقایسه هوشمند گوشی با هوش مصنوعی، بانک ۸۰+ گوشی، مجله تکنولوژی و ویترین پرچمداران.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Vazirmatn:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080D14;
+      --surface: rgba(13, 24, 38, 0.86);
+      --surface-2: rgba(18, 32, 52, 0.72);
+      --blue: #35B8FF;
+      --violet: #7C5CFF;
+      --green: #38D39F;
+      --amber: #FFB84D;
+      --ice: #EAF2F8;
+      --muted: #93A7BC;
+      --line: rgba(255, 255, 255, 0.09);
+      --blue-border: rgba(53, 184, 255, 0.38);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--ice);
+      font-family: 'Vazirmatn', system-ui, -apple-system, Tahoma, sans-serif;
+      overflow-x: hidden;
+    }
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 18% 18%, rgba(53, 184, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 84% 80%, rgba(124, 92, 255, 0.16), transparent 44%),
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+    .shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 28px;
+    }
+    .card {
+      width: min(460px, 100%);
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--blue-border);
+      border-radius: 26px;
+      padding: 28px 24px 24px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 38px rgba(53, 184, 255, 0.12);
+      text-align: center;
+    }
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 12px rgba(53, 184, 255, 0.45));
+    }
+    .brand-title {
+      text-align: right;
+      line-height: 1.25;
+    }
+    .brand-title strong {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--ice);
+    }
+    .brand-title strong em {
+      font-style: normal;
+      color: var(--blue);
+    }
+    .brand-title small {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Status Pill */
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ice);
+      transition: all 0.25s ease;
+    }
+    .status-pill.checking {
+      border-color: rgba(53, 184, 255, 0.42);
+      color: var(--blue);
+      background: rgba(53, 184, 255, 0.1);
+    }
+    .status-pill.vpn {
+      border-color: rgba(255, 184, 77, 0.52);
+      color: var(--amber);
+      background: rgba(255, 184, 77, 0.12);
+    }
+    .status-pill.ok {
+      border-color: rgba(56, 211, 159, 0.55);
+      color: var(--green);
+      background: rgba(56, 211, 159, 0.14);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 10px currentColor;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.78); }
+    }
+
+    h1 {
+      font-size: clamp(20px, 5vw, 24px);
+      font-weight: 900;
+      line-height: 1.5;
+      margin: 0 0 10px;
+      color: var(--ice);
+    }
+    h1 span { color: var(--blue); }
+    .lead {
+      margin: 0 0 20px;
+      font-size: 13.8px;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    /* Steps Box */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: right;
+      margin-bottom: 20px;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 12.5px;
+      color: var(--blue);
+      background: rgba(53, 184, 255, 0.14);
+      border: 1px solid var(--blue-border);
+    }
+    .step strong { color: var(--ice); }
+
+    /* Destination indicator */
+    .dest-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      background: rgba(8, 13, 20, 0.65);
+      border: 1px solid var(--line);
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .dest-bar code {
+      font-family: 'Inter', monospace;
+      color: var(--blue);
+      direction: ltr;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* Buttons */
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .btn {
+      width: 100%;
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #35B8FF 0%, #6D63FF 100%);
+      box-shadow: 0 10px 28px rgba(53, 184, 255, 0.34);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 34px rgba(53, 184, 255, 0.48); }
+    .btn-ghost {
+      color: var(--ice);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line);
+    }
+    .btn-ghost:hover { border-color: var(--blue-border); color: var(--blue); }
+
+    /* Quick section chips */
+    .quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 16px;
+      padding-top: 15px;
+      border-top: 1px solid var(--line);
+    }
+    .qchip {
+      font-size: 12px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .qchip:hover, .qchip.active {
+      border-color: var(--blue-border);
+      color: var(--blue);
+      background: rgba(53, 184, 255, 0.1);
+    }
+
+    /* Instagram WebView Tip */
+    .ig-tip {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(124, 92, 255, 0.11);
+      border: 1px solid rgba(124, 92, 255, 0.34);
+      font-size: 12px;
+      line-height: 1.75;
+      color: #D5CBFF;
+      text-align: right;
+    }
+    .ig-tip.show { display: block; }
+
+    /* Auto-check ticker */
+    .auto-ticker {
+      margin-top: 14px;
+      font-size: 11.8px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .spinner {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 2px solid rgba(53, 184, 255, 0.25);
+      border-top-color: var(--blue);
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Footer */
+    .foot {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .foot a {
+      color: var(--blue);
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div>
+  <main class="shell">
+    <section class="card" aria-live="polite">
+      <div class="brand-row">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#0A1320" stroke="#35B8FF" stroke-width="2.5"/>
+          <path d="M21 19H36C41.5 19 45 22.3 45 27.2C45 32.1 41.5 35.4 36 35.4H28.5V45H21V19Z" fill="#EAF2F8"/>
+          <rect x="28.5" y="25" width="7" height="4.8" rx="1.2" fill="#0A1320"/>
+          <rect x="19" y="37" width="8.5" height="8.5" rx="1.6" fill="#35B8FF"/>
+          <rect x="28.5" y="30.5" width="6.5" height="6.5" rx="1.2" fill="#35B8FF"/>
+        </svg>
+        <div class="brand-title">
+          <strong>PIXEL <em>CENTER</em></strong>
+          <small>دنیای موبایل، از نگاه پیکسل</small>
+        </div>
+      </div>
+
+      <div id="statusPill" class="status-pill checking">
+        <span class="dot"></span>
+        <span id="statusText">در حال بررسی اتصال به pixelcenter.ir...</span>
+      </div>
+
+      <h1 id="mainTitle">در حال اتصال به <span>PIXEL CENTER</span></h1>
+      <p id="mainLead" class="lead">لطفاً یک لحظه صبر کنید تا مسیر اتصال شما بررسی شود...</p>
+
+      <div id="vpnPanel" class="hidden">
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div>از نوار بالای گوشی، <strong>فیلترشکن (VPN)</strong> خود را موقتاً خاموش کنید.</div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div>به همین صفحه برگردید؛ به محض قطع شدن VPN، <strong>به‌صورت خودکار</strong> وارد سایت می‌شوید!</div>
+          </div>
+        </div>
+
+        <div class="dest-bar">
+          <span>مقصد ورود شما:</span>
+          <code id="destLabel">pixelcenter.ir</code>
+        </div>
+
+        <div class="btn-stack">
+          <button type="button" id="btnRetry" class="btn btn-primary">
+            <span>فیلترشکن را خاموش کردم · ورود به سایت</span>
+            <span aria-hidden="true">←</span>
+          </button>
+          <button type="button" id="btnCopy" class="btn btn-ghost">
+            <span>کپی آدرس pixelcenter.ir</span>
+          </button>
+        </div>
+
+        <div class="quick-links" aria-label="انتخاب بخش مقصد">
+          <button type="button" class="qchip" data-path="/">صفحه اصلی</button>
+          <button type="button" class="qchip" data-path="/compare">مقایسه با AI ✦</button>
+          <button type="button" class="qchip" data-path="/phones">بانک ۸۰+ گوشی</button>
+          <button type="button" class="qchip" data-path="/store">فروشگاه</button>
+          <button type="button" class="qchip" data-path="/magazine">مجله</button>
+        </div>
+
+        <div id="igTip" class="ig-tip">
+          <strong>نکته مرورگر اینستاگرام:</strong> اگر پس از خاموش کردن فیلترشکن صفحه منتقل نشد، از سه نقطه بالا گزینه <strong>Open in external browser</strong> را بزنید یا آدرس بالا را کپی کرده و در کروم/سافاری باز کنید.
+        </div>
+
+        <div class="auto-ticker">
+          <span class="spinner" aria-hidden="true"></span>
+          <span id="tickerText">بررسی خودکار هر ۲ ثانیه فعال است...</span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>طراحی و توسعه توسط</span>
+      <a href="https://DarkUx.ir" target="_blank" rel="noopener noreferrer">DarkUx.ir ↗</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var BASE_ORIGIN = 'https://pixelcenter.ir';
+      var PROBE_PATH  = '/assets/brand/favicon-32.png';
+
+      // Safely read desired sub-path from ?to=/compare (strictly prevent open redirects)
+      function sanitizePath(raw) {
+        if (!raw || typeof raw !== 'string') return '/';
+        var p = raw.trim();
+        if (p.charAt(0) !== '/' || p.indexOf('//') === 0 || /[\r\n<>]/.test(p)) return '/';
+        return p;
+      }
+
+      var params = new URLSearchParams(window.location.search);
+      var targetPath = sanitizePath(params.get('to') || '/');
+      var checking = false;
+      var redirected = false;
+      var failCount = 0;
+
+      var statusPill = document.getElementById('statusPill');
+      var statusText = document.getElementById('statusText');
+      var mainTitle  = document.getElementById('mainTitle');
+      var mainLead   = document.getElementById('mainLead');
+      var vpnPanel   = document.getElementById('vpnPanel');
+      var destLabel  = document.getElementById('destLabel');
+      var btnRetry   = document.getElementById('btnRetry');
+      var btnCopy    = document.getElementById('btnCopy');
+      var tickerText = document.getElementById('tickerText');
+      var igTip      = document.getElementById('igTip');
+
+      function getTargetUrl() {
+        return BASE_ORIGIN + targetPath;
+      }
+
+      function updateDestUI() {
+        destLabel.textContent = 'pixelcenter.ir' + (targetPath === '/' ? '' : targetPath);
+        document.querySelectorAll('.qchip').forEach(function (ch) {
+          ch.classList.toggle('active', ch.getAttribute('data-path') === targetPath);
+        });
+      }
+
+      if (/Instagram|FBAN|FBAV/i.test(navigator.userAgent || '')) {
+        igTip.classList.add('show');
+      }
+      updateDestUI();
+
+      function showVpnBlockedUI() {
+        vpnPanel.classList.remove('hidden');
+        statusPill.className = 'status-pill vpn';
+        statusText.textContent = 'فیلترشکن (VPN) شما روشن است';
+        mainTitle.innerHTML = 'لطفاً <span>فیلترشکن</span> را خاموش کنید';
+        mainLead.textContent = 'سرورهای PIXEL CENTER برای حداکثر سرعت و امنیت روی میزبانی داخلی قرار دارند و با آی‌پی VPN مسدود می‌شوند. با خاموش کردن فیلترشکن، همین صفحه خودکار شما را وارد سایت می‌کند.';
+      }
+
+      function onConnected() {
+        if (redirected) return;
+        redirected = true;
+        statusPill.className = 'status-pill ok';
+        statusText.textContent = 'اتصال برقرار شد ✓';
+        mainTitle.innerHTML = 'خوش آمدید به <span>PIXEL CENTER</span>';
+        mainLead.textContent = 'در حال انتقال مستقیم به سایت...';
+        if (tickerText) tickerText.textContent = 'در حال انتقال...';
+        setTimeout(function () {
+          window.location.replace(getTargetUrl());
+        }, 220);
+      }
+
+      function probeSite(manualClick) {
+        if (redirected || checking) return;
+        checking = true;
+        if (manualClick) {
+          btnRetry.disabled = true;
+          btnRetry.querySelector('span').textContent = 'در حال تست اتصال...';
+        }
+
+        var done = false;
+        var img = new Image();
+        var timer = setTimeout(function () {
+          if (done) return;
+          done = true;
+          img.onload = img.onerror = null;
+          finish(false);
+        }, 2300);
+
+        img.onload = function () {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          finish(true);
+        };
+        img.onerror = function () {
+          if (done) return;
+          done = true;
+          clearTimeout(timer);
+          finish(false);
+        };
+
+        // Cross-origin image ping (works in all browsers & IG WebView with zero CORS issues)
+        img.src = BASE_ORIGIN + PROBE_PATH + '?_ping=' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+
+        function finish(ok) {
+          checking = false;
+          if (ok) {
+            onConnected();
+            return;
+          }
+          failCount++;
+          showVpnBlockedUI();
+          if (manualClick) {
+            btnRetry.disabled = false;
+            btnRetry.querySelector('span').textContent = 'فیلترشکن هنوز روشن است · تلاش مجدد';
+            setTimeout(function () {
+              if (!redirected) btnRetry.querySelector('span').textContent = 'فیلترشکن را خاموش کردم · ورود به سایت';
+            }, 2200);
+          }
+        }
+      }
+
+      // Wire quick destination chips
+      document.querySelectorAll('.qchip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          targetPath = sanitizePath(chip.getAttribute('data-path') || '/');
+          updateDestUI();
+        });
+      });
+
+      // Wire manual retry button
+      btnRetry.addEventListener('click', function () {
+        probeSite(true);
+      });
+
+      // Wire copy URL button
+      btnCopy.addEventListener('click', function () {
+        var urlToCopy = getTargetUrl();
+        var doneCopy = function () {
+          btnCopy.querySelector('span').textContent = 'آدرس کپی شد ✓';
+          setTimeout(function () {
+            btnCopy.querySelector('span').textContent = 'کپی آدرس pixelcenter.ir';
+          }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(urlToCopy).then(doneCopy, function () {
+            window.prompt('آدرس سایت را کپی کنید:', urlToCopy);
+          });
+        } else {
+          window.prompt('آدرس سایت را کپی کنید:', urlToCopy);
+        }
+      });
+
+      // Auto-check immediately, every 2.2s, and the instant user returns from turning off VPN
+      probeSite(false);
+      setInterval(function () {
+        if (!document.hidden && !redirected) probeSite(false);
+      }, 2200);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden && !redirected) probeSite(false);
+      });
+      window.addEventListener('online', function () {
+        if (!redirected) probeSite(false);
+      });
+    })();
+  </script>
+</body>
+</html>

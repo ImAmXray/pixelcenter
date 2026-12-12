@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>PIXEL CENTER</title>
+  <script>
+    (function () {
+      var p = window.location.pathname || '/';
+      // Strip repo prefix if hosted under /repo-name/
+      var parts = p.split('/').filter(Boolean);
+      var known = ['compare', 'phones', 'phone', 'store', 'product', 'magazine', 'post', 'social', 'services', 'contact'];
+      var target = '/';
+      for (var i = 0; i < parts.length; i++) {
+        if (known.indexOf(parts[i]) !== -1) {
+          target = '/' + parts.slice(i).join('/');
+          break;
+        }
+      }
+      window.location.replace('./?to=' + encodeURIComponent(target));
+    })();
+  </script>
+</head>
+<body style="background:#080D14;color:#EAF2F8;font-family:Tahoma,sans-serif;text-align:center;padding:40px">
+  در حال انتقال به PIXEL CENTER...
+</body>
+</html>
